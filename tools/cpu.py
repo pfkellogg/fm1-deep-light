@@ -7,7 +7,7 @@ import os, re, subprocess, tempfile
 EMU = os.path.expanduser('~/claude-apps/ref/fm1-emu/target/release/fm1-live')
 FW = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'build', 'big-screen-deep-light.fwsc')
 import sys
-KEYS = [12] if 'one' in sys.argv else [12, 9, 0, 5]   # humboldt (alone with 'one'), octopus, plankton, atolla
+KEYS = [int(a) for a in sys.argv[1:] if a.isdigit()] or ([12] if 'one' in sys.argv else [12, 9, 0, 5])   # keys given, or humboldt alone ('one'), or the busiest four
 def run(mhz, ms):
     sends = [f'{3000 + 20 * i}:9{i:X}{53 + k:02X}64' for i, k in enumerate(KEYS)]
     with tempfile.TemporaryDirectory() as tmp:

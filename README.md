@@ -94,13 +94,17 @@ belongs to, for its place left to right), and the light letters with the time ea
   at most every 33 ms), the foot (the letters, the settings); the pages, the list, the credits, the deep sea, the quiz,
   the key lights, the screen reader (app_say, ann_say).
 
-## Numbers (dev build, 2026-12-14)
+## Numbers (1.0 build, 2026-12-14, not flashed)
 
-- Package `app/build/big-screen-deep-light.fwsc` 616,584 B (fm1-base pads the app slot); app image 168,832 B.
+- Package `app/build/big-screen-deep-light-1.0.fwsc` 616,584 B, identity FM-1_436010000 (fm1-base pads the app slot);
+  app image 168,764 B.
 - RAM: .data + .bss 39,228 of 98,304 B; pool 221,136 of 344,064 B (the sea's canvas 80 KB, the reverb 125 KB); RAM code
-  10,016 of 32,768 B.
-- CPU: see `tools/cpu.py` (four creatures at once in the abyss, in Joakim Eriksson's fm1-emu, real cycles).
+  9,944 of 32,768 B.
+- CPU (`tools/cpu.py`, fm1-emu, real cycles, the lowest clock that keeps up): a sparse creature (the anglerfish) 34 %;
+  all 16 bells busy (the Humboldt squid alone, or four creatures at once in the abyss) 62 %. No breakups at 240 MHz.
 - First screen 0.8 s after power-on in the emulator (the platform's splash), a key's display on screen within 60 ms.
+- FM-1 Big Screen: a sea frame codes to about 4-6.5 KB in the mirror's run-length code; the sea is drawn at most every
+  33 ms and only when the light changes, and a watching viewer paces it (fm1-base waits for the link).
 
 ## Building and testing
 
