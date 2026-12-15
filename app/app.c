@@ -927,11 +927,34 @@ void app_ui_init(void)
     page_t = plat_ms();
 }
 
+/* BIG SCREEN: the creature's name for the app's banner (F0 7D 'F' 'S' 02 name F7, as Classical sends its sound),
+ * when it changes and every 3 s (a computer plugged in later, the app restarted: it always knows). */
+static void say_name(uint32_t now)
+{
+    static uint32_t named_t;
+    static int32_t named = -1;
+    int32_t id = hidden ? 1000 : (int32_t)set.cre;
+    uint8_t f[48];
+    uint32_t n = 0, i;
+    const char *s;
+    if (id == named && now - named_t < 3000u)
+        return;
+    named = id;
+    named_t = now;
+    s = hidden ? "WHO IS GLOWING?" : CRE[set.cre].name;
+    f[n++] = 0xF0; f[n++] = 0x7D; f[n++] = 'F'; f[n++] = 'S'; f[n++] = 2;
+    for (i = 0; s[i] && n < 46u; i++)
+        f[n++] = (uint8_t)(s[i] & 0x7F);
+    f[n++] = 0xF7;
+    plat_sysex_send(f, n);
+}
+
 void app_frame(void)
 {
     uint32_t now = plat_ms(), sig;
     int32_t t, n;
     input();
+    say_name(now);
     deep_tick(now);
     if (quiz && !hidden && quiz_t && (int32_t)(now - quiz_t) >= 0)
         quiz_new();
