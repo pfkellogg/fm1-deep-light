@@ -6,5 +6,6 @@
   ],
   "image": "docs/card.png",
   "color": "#5AC8FF",
-  "sounds": "own: synthesized on the FM-1 (no samples)"
+  "sounds": "own: synthesized on the FM-1 (no samples)",
+  "verify": "hub-d3509646"
 }
