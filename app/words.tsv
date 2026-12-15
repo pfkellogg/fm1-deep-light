@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# BIG SCREEN DEEP LIGHT words for a screen reader (fm1-reader): the text on the screen <TAB> what to say.
+# url: https://github.com/pfkellogg/fm1-deep-light/words/
+x1/2	half speed
+x1/4	quarter speed
+x1	full speed
+-1 OCT	one octave down
+-2 OCT	two octaves down
+E-JELLY	e jelly

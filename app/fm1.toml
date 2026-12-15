@@ -1,0 +1,21 @@
+# BIG SCREEN DEEP LIGHT's build settings (tools/build.py)
+name = "BIG-SCREEN-DEEP-LIGHT"
+mirror = true                  # FM-1 Big Screen: the screen, lights and remote on a computer, tablet or TV
+id_prefix = "FM-1_436"          # package identity (each firmware its own: 432 is taken on the Hub, 434 Classical, 435 Birds)
+usb_manufacturer = "aikellogg"
+usb_product = "DEEP LIGHT FM-1"
+o2 = ["light.c", "scores.c"]
+words = "words.tsv"
+font_full = ["M"]              # the light letters (i a O U X) big at the foot: FONT_M with lower case
+ble = false
+companion = true
+tagline = "the light displays of 19 sea creatures, from published research, as glowing lights and deep-sea music"
+repo = "https://github.com/pfkellogg/fm1-deep-light"
+licence = "MIT"
+credits = "BIG SCREEN DEEP LIGHT is built on fm1-base by Charles Vestal (MPL-2.0). The light scores are our own, made from facts published by Edith Widder and other researchers (Herring, Latz, Case, Johnsen, Balser, Robison, Burford, Kubodera, Bush, Thomas, Jones, Nishiguchi, Gerrish and others, cited in the README): numbers only, no footage or figures."
+author = "Patrick Kellogg"
+description = "The light displays of 19 sea creatures, one on each key: the Atolla jelly's burglar alarm, the glowing-sucker octopus, courting sea fireflies, the Humboldt squid's flicker, Edith Widder's e-jelly lure that called the giant squid. Each light score, made from published research, glows as a ring of 24 lights round the creature, the screen pulsing with it, and plays as music: every flash a glassy bell, in a reef, the twilight zone, the midnight zone or the abyss. The light written as letters, what it means, where it lives, how we know. A deep sea and a quiz."
+tags = ["experimental", "ambient", "game"]
+install = "https://github.com/pfkellogg/fm1-deep-light"
+site = "https://aikellogg.com"
+screenshot = "docs/img/screen-playing.png"
