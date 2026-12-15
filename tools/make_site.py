@@ -14,6 +14,7 @@ OUT = out_root / "deep-light"
 (OUT / "img").mkdir(parents=True, exist_ok=True)
 (OUT / "audio").mkdir(exist_ok=True)
 FW = "DEEP-LIGHT-1.0.fwsc"
+VIDEO = "wIF3z48Wtm4"  # YouTube id of the Deep Light video
 shutil.copy(fwsc, OUT / FW)
 kb = round((OUT / FW).stat().st_size / 1024)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(sound), "-ac", "2", "-b:a", "160k",
@@ -85,6 +86,8 @@ dt{{font-family:var(--display);font-weight:700;color:var(--accent)}} dd{{margin:
 audio{{width:100%;max-width:480px}}
 .cred{{font-size:.95rem;color:var(--muted)}}
 @media (max-width:640px){{dl{{grid-template-columns:1fr}}}}
+.video{{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:1.2rem 0}}
+.video iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
 </style>
 </head>
 <body><div class="wrap">
@@ -95,6 +98,9 @@ audio{{width:100%;max-width:480px}}
 <a class="big" href="{FW}" download>⬇ Download Deep Light</a>
 <small>{FW} · {kb} KB · free · install it with M-Flasher (<a href="#install">below</a>) · shows big in <a href="/#/make-big-screen">FM-1 Big Screen</a></small>
 </div>
+<h2>Watch it</h2>
+<p>Squid songs from real light displays, the light dialect question, and Deep Light on the real FM-1 (6 minutes).</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO}" title="Deep Light: squid songs from real light displays" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 <h2>Hear it</h2>
 <p>The real FM-1 running Deep Light: the Humboldt squid, the cock-eyed squid, Widder's e-jelly lure and the sea firefly.</p>
 <audio controls preload="none" src="audio/fm1-deep-light.mp3"></audio>
